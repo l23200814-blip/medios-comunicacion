@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medios y canales de comunicación</title>
+<meta name="claude:search" content="Página web educativa en español sobre los tipos de medios o canales de comunicación en telecomunicaciones: medios guiados (par trenzado, coaxial, fibra óptica) y no guiados (radio, microondas, satélite, infrarrojo). Incluye ilustraciones, simuladores interactivos de fibra, retardo satelital y atenuación con ruido, comparativa, preguntas de reflexión, videos recomendados, quiz y referencias APA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Idea: ficha técnica de ingeniería. Cobre = medios guiados, turquesa = medios no guiados. */
+:root{--paper:#F4F7F9;--card:#FFFFFF;--ink:#0F2336;--muted:#475D70;--line:#D3DDE6;--copper:#A94F12;--copper-bg:#FBEBDD;--wave:#0B7A86;--wave-bg:#DDF2F4;--hero:#0F2336;--hero-ink:#EAF1F6;
+--f-d:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-b:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--f-m:"IBM Plex Mono",ui-monospace,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0B1621;--card:#12212F;--ink:#E6EEF5;--muted:#9DB2C3;--line:#243749;--copper:#EE9553;--copper-bg:#33221A;--wave:#46C4D0;--wave-bg:#12333A;--hero:#08111A;--hero-ink:#EAF1F6;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0B1621;--card:#12212F;--ink:#E6EEF5;--muted:#9DB2C3;--line:#243749;--copper:#EE9553;--copper-bg:#33221A;--wave:#46C4D0;--wave-bg:#12333A;--hero:#08111A;--hero-ink:#EAF1F6;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--f-b)}
+h1,h2,h3{font-family:var(--f-d);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);letter-spacing:-.01em}h3{font-size:1.25rem}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--wave)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.sec{padding:56px 0 40px;border-top:1px solid var(--line)}
+.eyebrow{font:500 .8rem var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tag{display:inline-block;font:500 .75rem var(--f-m);padding:2px 8px;border-radius:99px;background:var(--copper-bg);color:var(--copper)}
+.tag.w{background:var(--wave-bg);color:var(--wave)}
+.mono{font-family:var(--f-m)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--wave);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;font-weight:500}
+.btn:hover{border-color:var(--wave)}.btn.pri{background:var(--wave);border-color:var(--wave);color:#fff}
+.note{border-left:4px solid var(--copper);background:var(--copper-bg);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 20px;max-width:75ch}
+figure{margin:0}figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+svg text{font-family:var(--f-b)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- BARRA DE NAVEGACIÓN -->
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.brand{font:700 1rem var(--f-d);white-space:nowrap;color:var(--ink);text-decoration:none}
+.navl{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
+.navl a{padding:6px 10px;border-radius:6px;font-size:.9rem;color:var(--muted);text-decoration:none;white-space:nowrap}
+.navl a:hover{background:var(--card);color:var(--ink)}.navl a[aria-current="true"]{background:var(--ink);color:var(--paper)}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--copper),var(--wave))}
+#up{position:fixed;right:16px;bottom:16px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+</style>
+<header class="top" id="inicio-nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Canales de comunicación</a>
+    <nav class="navl" id="nav" aria-label="Navegación principal"></nav>
+  </div>
+  <div id="bar"></div>
+</header>
+<button id="up" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+<!-- PORTADA E IDENTIFICACIÓN -->
+<style>
+.hero{background:var(--hero);color:var(--hero-ink);padding:56px 0 48px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);letter-spacing:-.02em;font-weight:800;max-width:16ch}
+.hero h1 span{color:#E9A06A}.hero p{color:#B9CADA;font-size:1.1rem}
+.id{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;margin-top:32px;border:1px solid #2C4259;border-radius:10px;overflow:hidden}
+.id div{padding:12px 16px;border-right:1px solid #2C4259;border-bottom:1px solid #2C4259;margin:-1px -1px 0 0}
+.id b{display:block;font:500 .72rem var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:#8FA7BC;margin-bottom:2px}
+.heroart{margin-top:28px;max-width:720px}
+.sitemap a{display:block;text-decoration:none;color:var(--ink);height:100%}
+.sitemap a:hover .card{border-color:var(--wave)}
+.sitemap .card{height:100%}.sitemap b{font-family:var(--f-d);font-size:1.05rem}.sitemap span{display:block;color:var(--muted);font-size:.9rem;line-height:1.4;margin-top:4px}
+.sitemap em{font:500 .75rem var(--f-m);color:var(--wave);font-style:normal}
+</style>
+<section id="inicio" data-title="Inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow" style="color:#8FA7BC">Fundamentos de Telecomunicaciones</div>
+      <h1>Medios y canales de <span>comunicación</span></h1>
+      <p>Por dónde viaja una señal entre el emisor y el receptor: cables de cobre, fibra de vidrio, ondas de radio, microondas, satélites e infrarrojo.</p>
+      <svg class="heroart" viewBox="0 0 720 90" role="img" aria-label="Señal que sale de un emisor, cruza un canal con ruido y llega a un receptor" fill="none">
+        <rect x="4" y="25" width="86" height="40" rx="6" stroke="#E9A06A" stroke-width="2"/><text x="47" y="50" fill="#EAF1F6" font-size="14" text-anchor="middle">Emisor</text>
+        <rect x="630" y="25" width="86" height="40" rx="6" stroke="#6FD0DA" stroke-width="2"/><text x="673" y="50" fill="#EAF1F6" font-size="14" text-anchor="middle">Receptor</text>
+        <path d="M90 45H630" stroke="#2C4259" stroke-width="22" stroke-linecap="round" opacity=".6"/>
+        <path id="hw" d="M90 45 C120 5,150 85,180 45 S240 5,270 45 S330 85,360 45 S420 5,450 45 S510 85,540 45 S600 5,630 45" stroke="#6FD0DA" stroke-width="2.5" stroke-dasharray="520" stroke-dashoffset="0"/>
+        <text x="360" y="86" fill="#8FA7BC" font-size="13" text-anchor="middle">Canal o medio de transmisión</text>
+      </svg>
+      <div class="id" aria-label="Identificación del trabajo">
+        <div><b>Alumno</b>Cruz Mota Edgar David</div>
+        <div><b>Equipo</b>Equipo 5 (entrega individual)</div>
+        <div><b>Materia</b>Fundamentos de Telecomunicaciones</div>
+        <div><b>Docente</b>MCC. Salvador Martínez Pagola</div>
+        <div><b>Institución</b>Instituto Tecnológico de Pachuca</div>
+        <div><b>Tema</b>Tipos de medios o canales de comunicación</div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:36px;padding-bottom:20px">
+    <div class="eyebrow">Mapa del sitio</div>
+    <h2 style="margin-bottom:6px">Qué encontrarás aquí</h2>
+    <p style="color:var(--muted)">Recorre la página en orden con los botones “Siguiente” o salta a cualquier sección. La barra superior siempre te muestra dónde estás.</p>
+    <div class="grid g3 sitemap" id="sitemap" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- INTRODUCCIÓN -->
+<section class="sec" id="introduccion" data-title="Introducción">
+  <div class="wrap">
+    <div class="eyebrow">01 · Introducción</div>
+    <h2>Por qué importan los medios de transmisión</h2>
+    <p style="margin-top:14px">Cada mensaje que enviamos, ya sea una llamada, un video o una tarea subida a una plataforma, tiene que viajar por algún medio físico o por el aire. Ese medio, llamado canal, determina la velocidad, el alcance, el costo y la calidad de la comunicación.</p>
+    <p>En telecomunicaciones los canales se dividen en <b>guiados</b> (par trenzado, cable coaxial y fibra óptica) y <b>no guiados</b> (ondas de radio, microondas, satélite e infrarrojo). Conocerlos permite elegir el adecuado para cada situación: una oficina, una fábrica, un pueblo aislado o un cable que cruza el océano.</p>
+    <div class="note" style="border-left-color:var(--wave);background:var(--wave-bg)"><b>Objetivo de la página.</b> Explicar con texto, ilustraciones, simuladores, audio y videos los tipos de medios o canales de comunicación que existen en telecomunicaciones, sus características, sus ventajas y límites, y las preguntas éticas, ecológicas, históricas, políticas y económicas que plantean.</div>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- 1. CONCEPTO -->
+<style>
+.chain{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:18px 0}
+.chain>div{flex:1 1 150px;padding:14px;border:1px solid var(--line);background:var(--card);position:relative}
+.chain>div:first-child{border-radius:10px 0 0 10px}.chain>div:last-child{border-radius:0 10px 10px 0}
+.chain>div.mid{background:var(--wave-bg);border-color:var(--wave)}
+.chain b{display:block;font-family:var(--f-d)}.chain span{font-size:.88rem;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+</style>
+<section class="sec" id="concepto" data-title="Marco conceptual">
+  <div class="wrap">
+    <div class="eyebrow">02 · Marco conceptual</div>
+    <h2>Marco conceptual: ¿qué es un canal de comunicación?</h2>
+    <p style="margin-top:14px">Un <b>canal</b> o <b>medio de transmisión</b> es el camino físico por el que viaja una señal entre un emisor y un receptor. Esa señal puede ser eléctrica (en un cable de cobre), luminosa (en una fibra óptica) o electromagnética (en el aire o el espacio).</p>
+    <div class="note"><b>Aclaración importante.</b> En esta página “medio” significa el <b>canal por donde viaja la señal</b> (cable, fibra, aire, espacio). No trata de los <i>medios masivos</i> como televisión, radio o prensa.</div>
+    <div class="chain" role="list">
+      <div role="listitem"><b>1. Emisor</b><span>Genera la información y la convierte en señal.</span></div>
+      <div role="listitem" class="mid"><b>2. Medio o canal</b><span>Transporta la señal. Aquí la debilita el ruido y la distancia.</span></div>
+      <div role="listitem"><b>3. Receptor</b><span>Recibe la señal y recupera la información.</span></div>
+    </div>
+    <p>La elección del medio decide cuánta información puede enviarse por segundo (<b>ancho de banda</b>), qué tan lejos llega la señal sin regenerarla, cuánto cuesta instalarlo y qué tan expuesto está a interferencias.</p>
+    <div class="grid g3" style="margin-top:8px">
+      <div class="card"><h3>Ancho de banda</h3><p style="margin:.4em 0 0;color:var(--muted);font-size:.95rem">Rango de frecuencias que el medio deja pasar. Más ancho de banda permite más bits por segundo.</p></div>
+      <div class="card"><h3>Atenuación</h3><p style="margin:.4em 0 0;color:var(--muted);font-size:.95rem">Pérdida de potencia de la señal conforme avanza. Se mide en decibelios (dB).</p></div>
+      <div class="card"><h3>Ruido e interferencia</h3><p style="margin:.4em 0 0;color:var(--muted);font-size:.95rem">Señales no deseadas que se suman a la original y pueden provocar errores.</p></div>
+    </div>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- 2. CLASIFICACIÓN -->
+<style>
+.tree{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.tree .col{border-radius:10px;padding:20px;border:1px solid var(--line)}
+.tree .g{background:var(--copper-bg);border-color:var(--copper)}.tree .u{background:var(--wave-bg);border-color:var(--wave)}
+.tree h3{margin-bottom:4px}.tree ul{margin:10px 0 0;padding-left:20px}.tree li{margin:4px 0}
+.tree .root{grid-column:1/-1;text-align:center;font:700 1.1rem var(--f-d);background:var(--ink);color:var(--paper);border-radius:10px;padding:12px}
+@media (max-width:620px){.tree{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="clasificacion" data-title="Clasificación">
+  <div class="wrap">
+    <div class="eyebrow">03 · Clasificación</div>
+    <h2>Dos grandes familias</h2>
+    <p style="margin-top:14px">Los medios se clasifican según cómo conducen la señal. En los <b>guiados</b> la señal sigue un camino físico sólido. En los <b>no guiados</b> se propaga por el aire, el vacío o el agua mediante antenas.</p>
+    <div class="tree">
+      <div class="root">Medios de transmisión</div>
+      <div class="col g"><span class="tag">Con cable</span><h3 style="margin-top:8px">Medios guiados</h3><p style="margin:0;font-size:.95rem">La señal queda confinada en un conductor.</p><ul><li>Par trenzado (UTP, STP)</li><li>Cable coaxial</li><li>Fibra óptica (monomodo y multimodo)</li></ul></div>
+      <div class="col u"><span class="tag w">Sin cable</span><h3 style="margin-top:8px">Medios no guiados</h3><p style="margin:0;font-size:.95rem">La señal se irradia con antenas.</p><ul><li>Ondas de radio</li><li>Microondas terrestres</li><li>Satélite</li><li>Infrarrojo</li></ul></div>
+    </div>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- 3. GUIADOS -->
+<style>
+.tabs [role=tablist]{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 0}
+.tabs [role=tab]{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:8px 8px 0 0;font-weight:500;margin-bottom:-1px}
+.tabs [role=tab][aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tabs [role=tabpanel]{border:1px solid var(--line);background:var(--card);border-radius:0 10px 10px 10px;padding:24px;display:grid;grid-template-columns:minmax(240px,1fr) minmax(260px,1.2fr);gap:24px}
+.tabs [role=tabpanel][hidden]{display:none}
+@media (max-width:760px){.tabs [role=tabpanel]{grid-template-columns:1fr}}
+.spec{width:100%;border-collapse:collapse;font-size:.92rem;margin:0 0 12px}
+.spec th{text-align:left;font:500 .72rem var(--f-m);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px 6px 0;vertical-align:top;white-space:nowrap;width:34%}
+.spec td{padding:6px 0;border-bottom:1px solid var(--line)}.spec tr:last-child td{border-bottom:0}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pc div{font-size:.9rem;line-height:1.45}.pc b{display:block;font:500 .72rem var(--f-m);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.pc .p b{color:#17803d}.pc .c b{color:var(--copper)}
+@media (prefers-color-scheme:dark){.pc .p b{color:#5FD08A}}
+.fibsim{margin-top:28px;padding:20px}
+.fibsim .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.fibsim .row .btn[aria-pressed=true]{background:var(--wave);border-color:var(--wave);color:#fff}
+@keyframes flow{to{stroke-dashoffset:-48}}
+.ray{fill:none;stroke:var(--copper);stroke-width:2.4;stroke-dasharray:16 8;animation:flow 1.1s linear infinite}
+</style>
+<section class="sec" id="guiados" data-title="Guiados">
+  <div class="wrap">
+    <div class="eyebrow">04 · Medios guiados <span class="tag" style="margin-left:6px">con cable</span></div>
+    <h2>La señal viaja por un camino físico</h2>
+    <div class="tabs" data-tabs>
+      <div role="tablist" aria-label="Medios guiados">
+        <button role="tab" id="t-par" aria-controls="p-par" aria-selected="true">Par trenzado</button>
+        <button role="tab" id="t-coax" aria-controls="p-coax" aria-selected="false">Cable coaxial</button>
+        <button role="tab" id="t-fib" aria-controls="p-fib" aria-selected="false">Fibra óptica</button>
+      </div>
+
+      <div role="tabpanel" id="p-par" aria-labelledby="t-par">
+        <figure>
+          <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="Dos hilos de cobre aislados y trenzados en espiral">
+            <rect x="0" y="0" width="320" height="170" rx="8" fill="var(--paper)"/>
+            <g fill="none" stroke-width="9" stroke-linecap="round">
+              <path d="M16 50 C 50 10, 80 90, 112 50 S 176 10, 208 50 S 272 90, 304 50" stroke="var(--copper)"/>
+              <path d="M16 50 C 50 90, 80 10, 112 50 S 176 90, 208 50 S 272 10, 304 50" stroke="#2A6F97"/>
+            </g>
+            <text x="160" y="104" text-anchor="middle" font-size="13" fill="var(--ink)">Dos conductores de cobre aislados</text>
+            <text x="160" y="124" text-anchor="middle" font-size="13" fill="var(--muted)">entrelazados en espiral</text>
+            <text x="160" y="152" text-anchor="middle" font-size="12" fill="var(--muted)">El trenzado cancela parte de la interferencia</text>
+          </svg>
+          <figcaption>Ilustración propia: par trenzado.</figcaption>
+        </figure>
+        <div>
+          <h3>Par trenzado</h3>
+          <p style="margin:.4em 0 .8em;font-size:.95rem">Es el medio de las redes locales (LAN) y de la telefonía fija. Se vende sin blindaje (<b>UTP</b>) o con malla protectora (<b>STP/FTP</b>) y se conecta con RJ-45.</p>
+          <table class="spec">
+            <tr><th>Velocidad típica</th><td>Cat5e hasta 1 Gbps; Cat6a hasta 10 Gbps</td></tr>
+            <tr><th>Alcance</th><td>Hasta 100 m por tramo en Ethernet</td></tr>
+            <tr><th>Usos</th><td>Redes de oficina, casa, cámaras IP, telefonía</td></tr>
+          </table>
+          <div class="pc"><div class="p"><b>Ventajas</b>Barato, flexible y fácil de instalar.</div><div class="c"><b>Límites</b>Alcance corto; el UTP es sensible a interferencia.</div></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-coax" aria-labelledby="t-coax" hidden>
+        <figure>
+          <svg viewBox="0 0 320 190" width="100%" role="img" aria-label="Corte transversal de un cable coaxial con sus cuatro capas">
+            <rect width="320" height="190" rx="8" fill="var(--paper)"/>
+            <circle cx="100" cy="95" r="80" fill="#26323F"/>
+            <circle cx="100" cy="95" r="66" fill="none" stroke="#B8C4CF" stroke-width="9" stroke-dasharray="3 2"/>
+            <circle cx="100" cy="95" r="58" fill="#E9EEF2"/>
+            <circle cx="100" cy="95" r="14" fill="var(--copper)"/>
+            <g stroke="var(--muted)" stroke-width="1" fill="none"><path d="M100 95 L196 28"/><path d="M135 95 L196 74"/><path d="M158 60 L196 118"/><path d="M175 40 L196 164"/></g>
+            <g font-size="12" fill="var(--ink)"><text x="200" y="31">Conductor central (cobre)</text><text x="200" y="77">Aislante (dieléctrico)</text><text x="200" y="121">Malla metálica (blindaje)</text><text x="200" y="167">Cubierta plástica</text></g>
+          </svg>
+          <figcaption>Ilustración propia: corte de un cable coaxial.</figcaption>
+        </figure>
+        <div>
+          <h3>Cable coaxial</h3>
+          <p style="margin:.4em 0 .8em;font-size:.95rem">Un conductor central rodeado por aislante y una malla que lo blinda contra interferencias. Maneja frecuencias más altas que el par trenzado.</p>
+          <table class="spec">
+            <tr><th>Impedancia</th><td>75 Ω (TV y video), 50 Ω (radiofrecuencia)</td></tr>
+            <tr><th>Alcance</th><td>Cientos de metros; más con amplificadores</td></tr>
+            <tr><th>Usos</th><td>TV por cable, internet por cable, videovigilancia, antenas</td></tr>
+          </table>
+          <div class="pc"><div class="p"><b>Ventajas</b>Buen blindaje y más ancho de banda que el UTP.</div><div class="c"><b>Límites</b>Más grueso y rígido; las uniones fallan con facilidad.</div></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-fib" aria-labelledby="t-fib" hidden>
+        <figure>
+          <svg viewBox="0 0 320 190" width="100%" role="img" aria-label="Corte transversal de una fibra óptica con núcleo, revestimiento, recubrimiento y cubierta">
+            <rect width="320" height="190" rx="8" fill="var(--paper)"/>
+            <circle cx="100" cy="95" r="82" fill="#26323F"/>
+            <circle cx="100" cy="95" r="66" fill="#E7B66B"/>
+            <circle cx="100" cy="95" r="48" fill="#C9E6EA"/>
+            <circle cx="100" cy="95" r="22" fill="#7FD3DD" stroke="#0B7A86" stroke-width="2"/>
+            <g stroke="var(--muted)" stroke-width="1" fill="none"><path d="M100 95 L196 28"/><path d="M130 100 L196 74"/><path d="M148 100 L196 120"/><path d="M168 82 L196 166"/></g>
+            <g font-size="12" fill="var(--ink)"><text x="200" y="31">Núcleo (aquí viaja la luz)</text><text x="200" y="77">Revestimiento (cladding)</text><text x="200" y="123">Recubrimiento protector</text><text x="200" y="169">Cubierta exterior</text></g>
+          </svg>
+          <figcaption>Ilustración propia: corte de una fibra óptica.</figcaption>
+        </figure>
+        <div>
+          <h3>Fibra óptica</h3>
+          <p style="margin:.4em 0 .8em;font-size:.95rem">Hilos de vidrio muy delgados que conducen pulsos de luz. El núcleo tiene mayor índice de refracción que el revestimiento, y la luz queda atrapada por <b>reflexión interna total</b>.</p>
+          <table class="spec">
+            <tr><th>Velocidad típica</th><td>Gbps hasta Tbps por fibra</td></tr>
+            <tr><th>Alcance</th><td>Monomodo: decenas a cientos de km. Multimodo: hasta unos pocos km</td></tr>
+            <tr><th>Atenuación</th><td>Cercana a 0.2 dB/km en 1550 nm</td></tr>
+            <tr><th>Usos</th><td>Troncales de internet, cables submarinos, centros de datos, fibra al hogar</td></tr>
+          </table>
+          <div class="pc"><div class="p"><b>Ventajas</b>Inmune a interferencia eléctrica, enorme capacidad, muy poca pérdida.</div><div class="c"><b>Límites</b>Equipos y empalmes costosos; frágil al doblarse mucho.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fibsim">
+      <h3>Simulador: cómo viaja la luz en la fibra</h3>
+      <p style="margin:.4em 0 0;color:var(--muted);font-size:.95rem">Elige el tipo de fibra y observa el camino de la luz dentro del núcleo.</p>
+      <div class="row" role="group" aria-label="Tipo de fibra">
+        <button class="btn" id="fm" aria-pressed="true">Multimodo</button>
+        <button class="btn" id="fs" aria-pressed="false">Monomodo</button>
+      </div>
+      <svg viewBox="0 0 640 150" width="100%" role="img" aria-label="Rayos de luz rebotando dentro del núcleo de una fibra">
+        <rect x="10" y="20" width="620" height="110" rx="6" fill="#E7B66B" opacity=".55"/>
+        <rect x="10" y="52" width="620" height="46" fill="#7FD3DD" opacity=".75"/>
+        <g id="rays"></g>
+        <text x="18" y="14" font-size="12" fill="var(--muted)">Revestimiento</text>
+        <text x="18" y="46" font-size="12" fill="#0A4F57">Núcleo</text>
+        <text x="620" y="143" font-size="12" text-anchor="end" fill="var(--muted)">luz →</text>
+      </svg>
+      <p id="fibtxt" style="margin:8px 0 0;font-size:.95rem"></p>
+    </div>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- 4. NO GUIADOS -->
+<style>
+.tabs.u [role=tab][aria-selected=true]{background:var(--wave);border-color:var(--wave);color:#fff}
+.sat{margin-top:28px;padding:20px}
+.sat input[type=range]{width:100%;accent-color:var(--wave)}
+.satout{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.satout div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.satout b{display:block;font:500 1.35rem var(--f-m)}.satout span{font-size:.82rem;color:var(--muted)}
+.spw{overflow-x:auto;margin-top:28px}.spw svg{min-width:680px}
+</style>
+<section class="sec" id="noguiados" data-title="No guiados">
+  <div class="wrap">
+    <div class="eyebrow">05 · Medios no guiados <span class="tag w" style="margin-left:6px">sin cable</span></div>
+    <h2>La señal se propaga por el aire o el espacio</h2>
+    <div class="tabs u" data-tabs>
+      <div role="tablist" aria-label="Medios no guiados">
+        <button role="tab" id="t-rad" aria-controls="p-rad" aria-selected="true">Ondas de radio</button>
+        <button role="tab" id="t-mic" aria-controls="p-mic" aria-selected="false">Microondas</button>
+        <button role="tab" id="t-sat" aria-controls="p-sat" aria-selected="false">Satélite</button>
+        <button role="tab" id="t-ir" aria-controls="p-ir" aria-selected="false">Infrarrojo</button>
+      </div>
+
+      <div role="tabpanel" id="p-rad" aria-labelledby="t-rad">
+        <figure>
+          <svg viewBox="0 0 320 190" width="100%" role="img" aria-label="Antena que irradia ondas en todas direcciones hacia dos teléfonos">
+            <rect width="320" height="190" rx="8" fill="var(--paper)"/>
+            <g fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linecap="round">
+              <path d="M138 60 A40 40 0 0 0 138 100"/><path d="M122 48 A58 58 0 0 0 122 112"/><path d="M106 36 A76 76 0 0 0 106 124"/>
+              <path d="M182 60 A40 40 0 0 1 182 100"/><path d="M198 48 A58 58 0 0 1 198 112"/><path d="M214 36 A76 76 0 0 1 214 124"/>
+            </g>
+            <path d="M160 160 L160 70 M148 160 L160 70 L172 160 M150 130 L170 130 M153 108 L167 108" stroke="var(--ink)" stroke-width="3" fill="none"/>
+            <circle cx="160" cy="66" r="5" fill="var(--copper)"/>
+            <rect x="30" y="92" width="22" height="38" rx="4" fill="var(--ink)"/><rect x="268" y="92" width="22" height="38" rx="4" fill="var(--ink)"/>
+            <text x="160" y="180" text-anchor="middle" font-size="12" fill="var(--muted)">Se propaga en todas direcciones (omnidireccional)</text>
+          </svg>
+          <figcaption>Ilustración propia: propagación omnidireccional.</figcaption>
+        </figure>
+        <div>
+          <h3>Ondas de radio</h3>
+          <p style="margin:.4em 0 .8em;font-size:.95rem">Se emiten en todas direcciones y atraviesan paredes, por eso permiten movilidad. El espectro de radio es un recurso limitado que los gobiernos reparten por bandas.</p>
+          <table class="spec">
+            <tr><th>Frecuencias</th><td>Desde kHz (radio AM) hasta varios GHz (Wi-Fi, celular)</td></tr>
+            <tr><th>Alcance</th><td>Decenas de metros (Wi-Fi) a kilómetros (celular)</td></tr>
+            <tr><th>Usos</th><td>Radio AM/FM, televisión abierta, Wi-Fi, Bluetooth, telefonía móvil</td></tr>
+          </table>
+          <div class="pc"><div class="p"><b>Ventajas</b>Movilidad y cobertura sin tender cable.</div><div class="c"><b>Límites</b>Interferencia, espectro compartido y señal más fácil de interceptar.</div></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-mic" aria-labelledby="t-mic" hidden>
+        <figure>
+          <svg viewBox="0 0 320 190" width="100%" role="img" aria-label="Dos torres con antenas parabólicas unidas por un haz directo">
+            <rect width="320" height="190" rx="8" fill="var(--paper)"/>
+            <path d="M0 170 Q 160 120 320 170 V190 H0Z" fill="var(--line)"/>
+            <g stroke="var(--ink)" stroke-width="3" fill="none"><path d="M50 160 L50 60 M40 160 L50 60 L60 160"/><path d="M270 160 L270 60 M260 160 L270 60 L280 160"/></g>
+            <path d="M58 62 Q70 48 70 62 Q70 76 58 62Z" fill="var(--wave)"/><path d="M262 62 Q250 48 250 62 Q250 76 262 62Z" fill="var(--wave)"/>
+            <path d="M72 62 H248" stroke="var(--wave)" stroke-width="3" stroke-dasharray="8 5"/>
+            <text x="160" y="50" text-anchor="middle" font-size="12" fill="var(--ink)">Línea de vista</text>
+            <text x="160" y="182" text-anchor="middle" font-size="12" fill="var(--muted)">Enlace punto a punto, decenas de km entre torres</text>
+          </svg>
+          <figcaption>Ilustración propia: enlace de microondas terrestre.</figcaption>
+        </figure>
+        <div>
+          <h3>Microondas terrestres</h3>
+          <p style="margin:.4em 0 .8em;font-size:.95rem">Haces muy direccionales entre antenas parabólicas. Requieren que no haya obstáculos entre las dos torres y se repiten cada cierto tramo para cubrir distancias largas.</p>
+          <table class="spec">
+            <tr><th>Frecuencias</th><td>Del orden de 1 a 40 GHz</td></tr>
+            <tr><th>Alcance</th><td>Decenas de km por salto (la curvatura de la Tierra lo limita)</td></tr>
+            <tr><th>Usos</th><td>Enlaces entre torres celulares, redes privadas, zonas donde no llega cable</td></tr>
+          </table>
+          <div class="pc"><div class="p"><b>Ventajas</b>Instalación más rápida y barata que tender cable en terreno difícil.</div><div class="c"><b>Límites</b>Necesita línea de vista; la lluvia fuerte atenúa las frecuencias altas.</div></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-sat" aria-labelledby="t-sat" hidden>
+        <figure>
+          <svg viewBox="0 0 320 190" width="100%" role="img" aria-label="Estación terrena que envía señal a un satélite que la reenvía a otra estación">
+            <rect width="320" height="190" rx="8" fill="var(--paper)"/>
+            <circle cx="160" cy="330" r="190" fill="#2A6F97" opacity=".35"/>
+            <rect x="145" y="24" width="30" height="16" rx="2" fill="var(--ink)"/><rect x="112" y="28" width="28" height="8" fill="var(--wave)"/><rect x="180" y="28" width="28" height="8" fill="var(--wave)"/>
+            <path d="M50 150 L148 46" stroke="var(--copper)" stroke-width="2.5" stroke-dasharray="7 5"/><path d="M172 46 L270 150" stroke="var(--wave)" stroke-width="2.5" stroke-dasharray="7 5"/>
+            <path d="M40 156 Q50 140 62 156Z" fill="var(--ink)"/><path d="M258 156 Q270 140 280 156Z" fill="var(--ink)"/>
+            <text x="64" y="100" font-size="12" fill="var(--ink)">Enlace de subida</text><text x="196" y="100" font-size="12" fill="var(--ink)">Enlace de bajada</text>
+            <text x="160" y="182" text-anchor="middle" font-size="12" fill="var(--muted)">El satélite recibe, amplifica y retransmite</text>
+          </svg>
+          <figcaption>Ilustración propia: comunicación por satélite.</figcaption>
+        </figure>
+        <div>
+          <h3>Satélite</h3>
+          <p style="margin:.4em 0 .8em;font-size:.95rem">Un satélite funciona como repetidor en el espacio. Cuanto más alta su órbita, más cobertura tiene cada satélite y más tarda la señal en llegar.</p>
+          <table class="spec">
+            <tr><th>Órbitas</th><td>LEO (cientos de km), MEO (~20 200 km, GPS) y GEO (35 786 km)</td></tr>
+            <tr><th>Usos</th><td>TV satelital, navegación GPS, internet en zonas remotas, telefonía satelital</td></tr>
+          </table>
+          <div class="pc"><div class="p"><b>Ventajas</b>Cobertura de zonas remotas, mares y aire.</div><div class="c"><b>Límites</b>Costo alto y retardo, sobre todo en órbita geoestacionaria.</div></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-ir" aria-labelledby="t-ir" hidden>
+        <figure>
+          <svg viewBox="0 0 320 190" width="100%" role="img" aria-label="Control remoto que envía luz infrarroja a un televisor y una pared que la bloquea">
+            <rect width="320" height="190" rx="8" fill="var(--paper)"/>
+            <rect x="26" y="70" width="26" height="62" rx="5" fill="var(--ink)"/><circle cx="39" cy="82" r="4" fill="var(--copper)"/>
+            <g stroke="var(--copper)" stroke-width="2.5" stroke-dasharray="5 5" fill="none"><path d="M56 80 L200 56"/><path d="M56 82 L200 82"/><path d="M56 84 L200 108"/></g>
+            <rect x="204" y="44" width="70" height="78" rx="4" fill="none" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="130" y="30" width="10" height="130" fill="var(--muted)" opacity=".5"/>
+            <text x="160" y="22" text-anchor="middle" font-size="12" fill="var(--ink)">No atraviesa paredes</text>
+            <text x="160" y="182" text-anchor="middle" font-size="12" fill="var(--muted)">Corto alcance y línea de vista</text>
+          </svg>
+          <figcaption>Ilustración propia: comunicación infrarroja.</figcaption>
+        </figure>
+        <div>
+          <h3>Infrarrojo</h3>
+          <p style="margin:.4em 0 .8em;font-size:.95rem">Usa luz infrarroja, invisible al ojo. Como no atraviesa paredes, la señal queda dentro del cuarto, lo que la hace segura y evita interferir con otros.</p>
+          <table class="spec">
+            <tr><th>Alcance</th><td>Unos pocos metros</td></tr>
+            <tr><th>Usos</th><td>Controles remotos, algunos puertos de datos y sensores</td></tr>
+          </table>
+          <div class="pc"><div class="p"><b>Ventajas</b>Barato, sin licencias y sin interferencia entre cuartos.</div><div class="c"><b>Límites</b>Muy corto alcance y exige que emisor y receptor se vean.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card sat">
+      <h3>Simulador: retardo de un satélite según su órbita</h3>
+      <p style="margin:.4em 0 12px;color:var(--muted);font-size:.95rem">Mueve la altura de la órbita. El cálculo supone un satélite justo sobre el usuario y la luz viajando a 299 792 km/s.</p>
+      <label for="alt" style="font-weight:500">Altura: <span id="altv" class="mono"></span></label>
+      <input type="range" id="alt" min="300" max="36000" step="50" value="550">
+      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+        <button class="btn" data-alt="550">LEO · 550 km</button><button class="btn" data-alt="20200">MEO · 20 200 km</button><button class="btn" data-alt="35786">GEO · 35 786 km</button>
+      </div>
+      <div class="satout">
+        <div><b id="sorb">–</b><span>Tipo de órbita</span></div>
+        <div><b id="sone">–</b><span>Subida + bajada</span></div>
+        <div><b id="srt">–</b><span>Ida y vuelta (pregunta y respuesta)</span></div>
+      </div>
+    </div>
+
+    <div class="spw card">
+      <h3>Dónde trabaja cada medio en el espectro</h3>
+      <p style="margin:.4em 0 8px;color:var(--muted);font-size:.95rem">Escala logarítmica de frecuencia. La fibra usa luz infrarroja cercana, por eso aparece junto al infrarrojo.</p>
+      <svg id="spec" viewBox="0 0 860 250" width="100%" role="img" aria-label="Espectro de frecuencias con las bandas de cada medio de transmisión"></svg>
+    </div>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- 5. COMPARATIVA -->
+<style>
+.cmpw{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.cmp{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
+.cmp th,.cmp td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font:500 .72rem var(--f-m);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+.cmp tbody th{font-weight:600;white-space:nowrap}.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+.cmp .gm{border-left:4px solid var(--copper)}.cmp .um{border-left:4px solid var(--wave)}
+.rec{margin-top:28px;padding:20px}.rec .sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.rec label{display:block;font-size:.85rem;font-weight:500;margin-bottom:4px}
+.rec select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
+.recout{border-left:4px solid var(--wave);background:var(--wave-bg);padding:12px 16px;border-radius:0 8px 8px 0}
+.recout b{font-family:var(--f-d);font-size:1.15rem}
+</style>
+<section class="sec" id="comparativa" data-title="Comparativa">
+  <div class="wrap">
+    <div class="eyebrow">06 · Comparativa</div>
+    <h2>Comparación de los medios</h2>
+    <p style="margin-top:14px">Los valores son típicos y aproximados; dependen de la categoría del cable, la frecuencia y el equipo.</p>
+    <div class="cmpw">
+      <table class="cmp">
+        <thead><tr><th>Medio</th><th>Velocidad típica</th><th>Alcance</th><th>Interferencia</th><th>Costo</th><th>Uso común</th></tr></thead>
+        <tbody>
+          <tr><th class="gm">Par trenzado</th><td>100 Mbps a 10 Gbps</td><td>100 m por tramo</td><td>Media (UTP)</td><td>Bajo</td><td>Redes locales</td></tr>
+          <tr><th class="gm">Coaxial</th><td>Cientos de Mbps; Gbps con equipo moderno</td><td>Cientos de m a km con amplificadores</td><td>Baja</td><td>Medio</td><td>TV e internet por cable</td></tr>
+          <tr><th class="gm">Fibra óptica</th><td>Gbps a Tbps</td><td>Km a miles de km con amplificadores</td><td>Nula (no es eléctrica)</td><td>Alto en equipos</td><td>Troncales, cables submarinos</td></tr>
+          <tr><th class="um">Radio</th><td>Mbps a varios Gbps (Wi-Fi)</td><td>Decenas de m a km</td><td>Alta</td><td>Bajo</td><td>Wi-Fi, celular, radio</td></tr>
+          <tr><th class="um">Microondas</th><td>Mbps a Gbps</td><td>Decenas de km por salto</td><td>Media; la lluvia atenúa</td><td>Medio</td><td>Enlaces entre torres</td></tr>
+          <tr><th class="um">Satélite</th><td>Mbps a cientos de Mbps</td><td>Cobertura global</td><td>Media; retardo alto en GEO</td><td>Alto</td><td>Zonas remotas, GPS, TV</td></tr>
+          <tr><th class="um">Infrarrojo</th><td>kbps a pocos Mbps</td><td>Pocos metros</td><td>Baja, pero exige línea de vista</td><td>Bajo</td><td>Controles remotos</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card rec">
+      <h3>Practica: ¿qué medio elegirías?</h3>
+      <div class="sel">
+        <div><label for="r1">Distancia del enlace</label><select id="r1"><option value="0">Menos de 100 m</option><option value="1">100 m a 2 km</option><option value="2">Más de 2 km</option></select></div>
+        <div><label for="r2">Situación</label><select id="r2"><option value="oficina">Oficina o casa, poca interferencia</option><option value="fabrica">Fábrica con motores e interferencia</option><option value="movil">Necesito movilidad</option><option value="remota">Zona remota sin infraestructura</option></select></div>
+      </div>
+      <div class="recout" id="recout" aria-live="polite"></div>
+    </div>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- 6. SEÑAL Y RUIDO -->
+<style>
+.sig{padding:20px;margin-top:20px}.sig canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:14px 0}
+.ctl input[type=range]{width:100%;accent-color:var(--copper)}.ctl label{font-weight:500;font-size:.92rem;display:block}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.imp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:20px}
+</style>
+<section class="sec" id="senal" data-title="Señal y ruido">
+  <div class="wrap">
+    <div class="eyebrow">07 · Qué le pasa a la señal</div>
+    <h2>Atenuación y ruido, con sonido</h2>
+    <p style="margin-top:14px">Ningún canal es perfecto. Con la distancia la señal pierde fuerza (atenuación) y el ruido se mezcla con ella. Prueba los controles y pulsa <b>Escuchar</b> para oír un tono de 440 Hz con esas condiciones.</p>
+    <div class="card sig">
+      <div class="pre" role="group" aria-label="Ejemplos rápidos">
+        <button class="btn" data-pre="20,5">Fibra, 100 km (≈ 20 dB)</button>
+        <button class="btn" data-pre="20,35">Par trenzado, 100 m a 100 MHz (≈ 20 dB)</button>
+        <button class="btn" data-pre="30,60">Radio lejano con interferencia</button>
+      </div>
+      <canvas id="cv" width="900" height="240" aria-label="Forma de onda recibida" role="img"></canvas>
+      <div class="ctl">
+        <div><label for="att">Pérdida de la señal: <span id="attv" class="mono"></span></label><input type="range" id="att" min="0" max="40" step="1" value="6"></div>
+        <div><label for="nz">Ruido: <span id="nzv" class="mono"></span></label><input type="range" id="nz" min="0" max="100" step="1" value="10"></div>
+      </div>
+      <p id="sigtxt" style="color:var(--muted);font-size:.95rem;margin:0 0 12px"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="play">▶ Escuchar</button><button class="btn" id="stop">■ Detener</button></div>
+      <p style="font-size:.82rem;color:var(--muted);margin:10px 0 0">Valores de pérdida aproximados con fines didácticos. Si no oyes nada, revisa el volumen de tu dispositivo.</p>
+    </div>
+    <div class="imp">
+      <div class="card"><h3>Atenuación</h3><p style="margin:.4em 0 0;font-size:.93rem;color:var(--muted)">Se soluciona con amplificadores o repetidores a lo largo del enlace.</p></div>
+      <div class="card"><h3>Diafonía</h3><p style="margin:.4em 0 0;font-size:.93rem;color:var(--muted)">Una señal se “cuela” en un cable vecino. El trenzado y el blindaje la reducen.</p></div>
+      <div class="card"><h3>Interferencia</h3><p style="margin:.4em 0 0;font-size:.93rem;color:var(--muted)">Fuentes externas como motores, otras antenas u hornos de microondas. La fibra no la sufre.</p></div>
+      <div class="card"><h3>Distorsión</h3><p style="margin:.4em 0 0;font-size:.93rem;color:var(--muted)">Cada frecuencia viaja a distinta velocidad y la forma de la señal cambia.</p></div>
+    </div>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- 7. REFLEXIÓN -->
+<style>
+.refl details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+.refl summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;gap:12px;font-weight:600}
+.refl summary::-webkit-details-marker{display:none}
+.refl summary::after{content:"+";margin-left:auto;font:500 1.4rem var(--f-m);color:var(--muted)}
+.refl details[open] summary::after{content:"–"}
+.refl .body{padding:0 20px 18px;border-top:1px solid var(--line);padding-top:14px}
+.refl .q{font-weight:600;border-left:4px solid var(--wave);padding-left:12px;margin:10px 0 0}
+</style>
+<section class="sec" id="reflexion" data-title="Reflexión">
+  <div class="wrap">
+    <div class="eyebrow">08 · Más allá de la técnica</div>
+    <h2>Preguntas para pensar</h2>
+    <p style="margin-top:14px">Elegir un medio de comunicación también tiene consecuencias históricas, económicas, políticas, ecológicas y éticas. Abre cada tarjeta.</p>
+    <div class="grid refl" style="gap:12px">
+      <details open><summary><span class="tag">Histórico</span>Del cobre al vidrio</summary>
+        <div class="body"><p>El primer cable submarino de fibra óptica transatlántico, el TAT-8, se inauguró en 1988 y costó 335 millones de dólares (Telefónica, s. f.). Desde entonces la fibra fue sustituyendo al cobre en las rutas de larga distancia.</p><p class="q">¿Qué cambió en la vida diaria cuando enviar datos entre continentes dejó de ser lento y caro?</p></div></details>
+      <details><summary><span class="tag w">Económico y político</span>Internet depende de cables en el mar</summary>
+        <div class="body"><p>Según Internet Society (2025), más de 500 cables submarinos comerciales (570 en 2025) transportan entre el 97 % y el 98 % del tráfico intercontinental de internet. Son propiedad de empresas y consorcios privados, y sus cortes pueden afectar economías enteras.</p><p class="q">¿Quién debe proteger esta infraestructura y quién debe pagar por repararla?</p></div></details>
+      <details><summary><span class="tag">Ecológico</span>Cobre, vidrio y chatarra espacial</summary>
+        <div class="body"><p>El cobre exige minería, mientras que la fibra se fabrica con sílice de alta pureza. Los satélites, por su parte, dejan equipos fuera de servicio en órbita y las antenas consumen energía de forma continua.</p><p class="q">¿Qué medio tiene menor impacto ambiental por cada bit transmitido y cómo podría medirse?</p></div></details>
+      <details><summary><span class="tag w">Ético y social</span>Brecha digital y privacidad</summary>
+        <div class="body"><p>Instalar fibra en zonas rurales cuesta mucho, por lo que esas comunidades dependen del radio o del satélite, que suelen ser más lentos o más caros. Además, una señal inalámbrica puede ser interceptada si no se cifra.</p><p class="q">¿Debería considerarse el acceso a internet un derecho básico y cómo se garantizaría en lugares aislados?</p></div></details>
+      <details><summary><span class="tag">Político</span>El espectro es un bien limitado</summary>
+        <div class="body"><p>Las frecuencias de radio no se pueden ampliar y cada país las regula para evitar interferencias entre servicios como radio, televisión, celular y satélite.</p><p class="q">¿Cómo repartir el espectro entre grandes empresas, comunidades y servicios públicos de forma justa?</p></div></details>
+    </div>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- 8. MULTIMEDIA -->
+<style>
+.vid{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink)}
+.vid .thumb{aspect-ratio:16/9;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ink),#26455F);color:#fff;position:relative;overflow:hidden}
+.vid .thumb.w{background:linear-gradient(135deg,#0A4F57,var(--wave))}
+.vid .thumb svg{width:56px;height:56px}
+.vid b{font-family:var(--f-d);line-height:1.25}.vid span{font-size:.85rem;color:var(--muted)}
+.vid:hover .card{border-color:var(--wave)}
+</style>
+<section class="sec" id="multimedia" data-title="Videos">
+  <div class="wrap">
+    <div class="eyebrow">09 · Multimedia</div>
+    <h2>Videos para ver con calma</h2>
+    <p style="margin-top:14px">Estos videos explican con animaciones lo que aquí se resume. Se abren en YouTube, en una pestaña nueva. Además de ellos, esta página incluye animaciones y un audio interactivo en las secciones 04, 05 y 07.</p>
+    <div class="grid g2">
+      <a class="vid" href="https://www.youtube.com/watch?v=_ZVnO7406cs" target="_blank" rel="noopener"><div class="card" style="display:flex;flex-direction:column;gap:12px;height:100%"><div class="thumb"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div><b>¿Cómo funciona la fibra óptica? Reflexión total interna</b><br><span>Medio guiado · el principio físico de la fibra</span></div></div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=b7DKXBBq138" target="_blank" rel="noopener"><div class="card" style="display:flex;flex-direction:column;gap:12px;height:100%"><div class="thumb w"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div><b>¿Qué es un satélite de comunicación?</b><br><span>Medio no guiado · cómo un satélite recibe, amplifica y retransmite</span></div></div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=e1jNqWIW0VI" target="_blank" rel="noopener"><div class="card" style="display:flex;flex-direction:column;gap:12px;height:100%"><div class="thumb"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div><b>¿Cómo funciona la Fibra Óptica? Ventajas y desventajas</b><br><span>Medio guiado · comparación con otros cables</span></div></div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=xdgCTpPy7Us" target="_blank" rel="noopener"><div class="card" style="display:flex;flex-direction:column;gap:12px;height:100%"><div class="thumb w"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div><b>Teléfono satelital: cómo funcionan los satélites LEO, MEO y GEO</b><br><span>Medio no guiado · órbitas y cobertura</span></div></div></a>
+    </div>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- 9. QUIZ -->
+<style>
+.qz{padding:24px}.qz .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.qz .opt:hover:not(:disabled){border-color:var(--wave)}
+.qz .opt.ok{border-color:#17803d;background:rgba(23,128,61,.14)}.qz .opt.bad{border-color:#C0392B;background:rgba(192,57,43,.13)}
+.qz .fb{min-height:1.6em;font-size:.95rem;margin:8px 0}.qz .meta{font:500 .8rem var(--f-m);color:var(--muted)}
+</style>
+<section class="sec" id="quiz" data-title="Quiz">
+  <div class="wrap">
+    <div class="eyebrow">10 · Comprueba lo aprendido</div>
+    <h2>Quiz de cinco preguntas</h2>
+    <div class="card qz" id="qz" style="margin-top:18px"></div>
+<div class="card" style="margin-top:18px;padding:20px">
+      <h3>Respuestas del cuestionario</h3>
+      <ol style="margin:10px 0 0;padding-left:22px;font-size:.95rem">
+        <li><b>Fibra óptica.</b> Conduce la luz por un camino físico de vidrio, por eso es un medio guiado.</li>
+        <li><b>Para reducir la interferencia y la diafonía.</b> El ruido externo afecta a ambos hilos casi por igual y se cancela en gran parte.</li>
+        <li><b>Reflexión interna total.</b> El núcleo tiene mayor índice de refracción que el revestimiento y la luz rebota sin salir.</li>
+        <li><b>GEO.</b> A 35 786 km, la señal tarda unos 240 ms solo en subir y bajar.</li>
+        <li><b>Infrarrojo.</b> Necesita línea de vista, tiene corto alcance y no atraviesa paredes.</li>
+      </ol>
+    </div>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- APLICACIONES -->
+<section class="sec" id="aplicaciones" data-title="Aplicaciones">
+  <div class="wrap">
+    <div class="eyebrow">11 · Perspectivas y aplicaciones</div>
+    <h2>Hacia dónde van los canales de comunicación</h2>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card"><span class="tag">Guiados</span><h3 style="margin-top:8px">Fibra hasta el hogar</h3><p style="margin:.4em 0 0;font-size:.95rem">La fibra óptica sustituye poco a poco al cobre y al coaxial en el último tramo hasta casas y empresas, y ofrece velocidades de gigabit.</p></div>
+      <div class="card"><span class="tag w">No guiados</span><h3 style="margin-top:8px">Satélites de órbita baja</h3><p style="margin:.4em 0 0;font-size:.95rem">Las constelaciones LEO reducen el retardo respecto a los satélites geoestacionarios y llevan internet a zonas rurales y aisladas.</p></div>
+      <div class="card"><span class="tag w">No guiados</span><h3 style="margin-top:8px">Redes móviles e internet de las cosas</h3><p style="margin:.4em 0 0;font-size:.95rem">Más sensores, vehículos y aparatos conectados por radio exigen más espectro, más antenas y enlaces de fibra que los alimenten.</p></div>
+      <div class="card"><span class="tag w">No guiados</span><h3 style="margin-top:8px">Comunicación con luz</h3><p style="margin:.4em 0 0;font-size:.95rem">Tecnologías como Li-Fi envían datos con luz visible o infrarroja dentro de un cuarto, como alternativa al Wi-Fi donde la interferencia de radio es un problema.</p></div>
+    </div>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- DESARROLLO -->
+<section class="sec" id="desarrollo" data-title="Desarrollo">
+  <div class="wrap">
+    <div class="eyebrow">12 · Desarrollo del trabajo</div>
+    <h2>Cómo se realizó esta página</h2>
+    <ol style="max-width:70ch;padding-left:22px;margin-top:16px">
+      <li><b>Investigación.</b> Se consultaron libros de redes y telecomunicaciones, material universitario, una recomendación de la UIT y publicaciones sobre cables submarinos.</li>
+      <li><b>Clasificación.</b> Se separaron los medios en guiados y no guiados y se fijaron los datos de cada uno: velocidad, alcance, usos, ventajas y límites.</li>
+      <li><b>Ilustraciones propias.</b> Se dibujaron en SVG los cortes de los cables, los enlaces de radio, microondas, satélite e infrarrojo y el espectro de frecuencias.</li>
+      <li><b>Simuladores propios.</b> Se programaron en JavaScript un simulador de luz en fibra monomodo y multimodo, un cálculo de retardo satelital según la órbita, un generador de atenuación y ruido con audio (Web Audio) y un selector de medio.</li>
+      <li><b>Reflexión y evaluación.</b> Se añadieron preguntas éticas, ecológicas, históricas, políticas y económicas, y un cuestionario con sus respuestas.</li>
+      <li><b>Revisión.</b> Se verificó cada criterio de la guía de puntaje antes de entregar.</li>
+    </ol>
+    <p style="margin-top:12px;color:var(--muted);font-size:.95rem">Herramientas usadas: HTML, CSS, JavaScript y gráficos SVG.</p>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- CONCLUSIONES -->
+<section class="sec" id="conclusiones" data-title="Conclusiones">
+  <div class="wrap">
+    <div class="eyebrow">13 · Conclusiones</div>
+    <h2>Lo que aprendí</h2>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card"><span class="tag">Individual</span><h3 style="margin-top:8px">Cruz Mota Edgar David</h3><p style="margin:.5em 0 0;font-size:.97rem">Con este trabajo entendí que no existe un medio perfecto: cada uno gana en algo y pierde en otra cosa. El par trenzado es barato pero corto; la fibra es la más rápida y llega lejos pero cuesta más; el aire da movilidad pero tiene más interferencia. También me sorprendió que casi todo el tráfico entre continentes viaje por cables en el fondo del mar y no por satélite. Elegir bien el medio es una decisión de ingeniería que también tiene efectos sociales y ambientales.</p></div>
+      <div class="card"><span class="tag w">Equipo 5</span><h3 style="margin-top:8px">Conclusión general</h3><p style="margin:.5em 0 0;font-size:.97rem">Los medios guiados ofrecen estabilidad, seguridad y capacidad, y los no guiados aportan movilidad y cobertura donde no llega el cable. Las redes actuales combinan ambos: la fibra forma la columna vertebral y la radio, el último tramo hacia el usuario. Conocer sus características permite diseñar enlaces eficientes y plantear preguntas sobre quién tiene acceso, cuánto cuesta y qué impacto tiene cada tecnología.</p></div>
+    </div>
+    <div class="pager"></div>
+  </div>
+</section>
+
+<!-- 10. REFERENCIAS -->
+<style>
+.refs{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
+.refs li{padding-left:2.2em;text-indent:-2.2em;max-width:80ch;font-size:.95rem;line-height:1.55;overflow-wrap:anywhere}
+footer{padding:28px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+<section class="sec" id="referencias" data-title="Referencias">
+  <div class="wrap">
+    <div class="eyebrow">14 · Bibliografía</div>
+    <h2>Referencias</h2>
+    <ul class="refs">
+      <li>Cano Baños, M. D. (s. f.). <i>Medios de transmisión guiados (I)</i> [Material de curso]. Universidad Politécnica de Cartagena, OpenCourseWare. <a href="https://ocw.bib.upct.es/pluginfile.php/6622/mod_resource/content/1/Medios_tx_guiadosI.pdf" target="_blank" rel="noopener">https://ocw.bib.upct.es/pluginfile.php/6622/mod_resource/content/1/Medios_tx_guiadosI.pdf</a></li>
+      <li>Forouzan, B. A. (2007). <i>Transmisión de datos y redes de comunicaciones</i> (4.ª ed.). McGraw-Hill.</li>
+      <li>Internet Society. (2025, 13 de noviembre). <i>Mejorar la resiliencia de la infraestructura de Internet submarina</i> [Informe de políticas]. <a href="https://www.internetsociety.org/es/resources/policybriefs/2025/mejorar-la-resiliencia-de-la-infraestructura-de-internet-submarina/" target="_blank" rel="noopener">https://www.internetsociety.org/es/resources/policybriefs/2025/mejorar-la-resiliencia-de-la-infraestructura-de-internet-submarina/</a></li>
+      <li>Stallings, W. (2004). <i>Comunicaciones y redes de computadores</i> (7.ª ed.). Pearson Educación.</li>
+      <li>Tanenbaum, A. S., y Wetherall, D. J. (2012). <i>Redes de computadoras</i> (5.ª ed.). Pearson Educación.</li>
+      <li>Telefónica. (s. f.). <i>Fibra óptica: el viaje a través de cables submarinos</i>. <a href="https://www.telefonica.com/es/sala-comunicacion/blog/cables-submarinos-fibra-optica" target="_blank" rel="noopener">https://www.telefonica.com/es/sala-comunicacion/blog/cables-submarinos-fibra-optica</a></li>
+      <li>Unión Internacional de Telecomunicaciones. (2016). <i>Recomendación UIT-T G.652: Características de las fibras y cables ópticos monomodo</i>. <a href="https://www.itu.int/itu-t/recommendations/rec.aspx?lang=es&amp;rec=13076" target="_blank" rel="noopener">https://www.itu.int/itu-t/recommendations/rec.aspx?lang=es&amp;rec=13076</a></li>
+      <li><i>¿Cómo funciona la fibra óptica? Reflexión total interna</i> [Video]. (s. f.). YouTube. <a href="https://www.youtube.com/watch?v=_ZVnO7406cs" target="_blank" rel="noopener">https://www.youtube.com/watch?v=_ZVnO7406cs</a></li>
+      <li><i>¿Qué es un satélite de comunicación?</i> [Video]. (s. f.). YouTube. <a href="https://www.youtube.com/watch?v=b7DKXBBq138" target="_blank" rel="noopener">https://www.youtube.com/watch?v=b7DKXBBq138</a></li>
+    </ul>
+    <p style="margin-top:22px;color:var(--muted);font-size:.9rem">Las ilustraciones y simuladores son de elaboración propia. Los valores técnicos son típicos y aproximados.</p>
+    <div class="pager"></div>
+  </div>
+</section>
+<footer><div class="wrap">Cruz Mota Edgar David · Equipo 5 · Fundamentos de Telecomunicaciones · Instituto Tecnológico de Pachuca · Diciembre de 2026</div></footer>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+/* NAVEGACIÓN */
+var secs=$$('section[id]');
+$('#nav').innerHTML=secs.map(function(s){return '<a href="#'+s.id+'">'+s.dataset.title+'</a>'}).join('');
+var icons={inicio:'Presentación y mapa',concepto:'Conceptos básicos',clasificacion:'Guiados y no guiados',guiados:'Par trenzado, coaxial y fibra',noguiados:'Radio, microondas, satélite, infrarrojo',comparativa:'Tabla y práctica',senal:'Atenuación y ruido con audio',reflexion:'Preguntas éticas, ecológicas y más',multimedia:'Videos recomendados',quiz:'Cinco preguntas con respuestas',introduccion:'Objetivo y contexto',aplicaciones:'Fibra, satélites LEO, IoT y Li-Fi',desarrollo:'Cómo se hizo la página',conclusiones:'Individual y del equipo',referencias:'Bibliografía en APA'};
+$('#sitemap').innerHTML=secs.slice(1).map(function(s,i){return '<a href="#'+s.id+'"><div class="card"><em>'+('0'+(i+1)).slice(-2)+'</em><br><b>'+s.dataset.title+'</b><span>'+(icons[s.id]||'')+'</span></div></a>'}).join('');
+$$('.pager').forEach(function(p){
+  var sec=p.closest('section'),i=secs.indexOf(sec),prev=secs[i-1],next=secs[i+1],h='';
+  h+=prev?'<a class="btn" href="#'+prev.id+'">← '+prev.dataset.title+'</a>':'<span></span>';
+  h+=next?'<a class="btn pri" href="#'+next.id+'" style="text-decoration:none">'+next.dataset.title+' →</a>':'<a class="btn" href="#inicio">↑ Volver al inicio</a>';
+  p.innerHTML=h;$$('a',p).forEach(function(a){a.style.textDecoration='none'});
+});
+var links=$$('#nav a');
+function spy(){var y=window.scrollY+120,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=y)cur=s});
+  links.forEach(function(a){var on=a.getAttribute('href')==='#'+cur.id;a.setAttribute('aria-current',on?'true':'false');if(on&&a.scrollIntoView)try{var n=$('#nav');n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}catch(e){}});
+  var h=document.documentElement.scrollHeight-window.innerHeight;$('#bar').style.width=(h>0?window.scrollY/h*100:0)+'%';
+  $('#up').style.display=window.scrollY>500?'block':'none'}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+$('#up').onclick=function(){window.scrollTo({top:0})};
+/* TABS */
+$$('[data-tabs]').forEach(function(t){var tabs=$$('[role=tab]',t),panels=$$('[role=tabpanel]',t);
+  function sel(i){tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;panels[j].hidden=j!==i})}
+  tabs.forEach(function(b,i){b.onclick=function(){sel(i)};b.onkeydown=function(e){if(e.key==='ArrowRight'){sel((i+1)%tabs.length);tabs[(i+1)%tabs.length].focus()}if(e.key==='ArrowLeft'){var k=(i+tabs.length-1)%tabs.length;sel(k);tabs[k].focus()}}});sel(0)});
+/* FIBRA */
+var rays=$('#rays');
+function fiber(multi){
+  $('#fm').setAttribute('aria-pressed',multi);$('#fs').setAttribute('aria-pressed',!multi);
+  var h='';
+  if(multi){[[0,0],[1,.35],[2,.7]].forEach(function(r){var step=[60,90,130][r[0]],x=14,d='M14 75',up=false;while(x<626){x+=step/2;d+=' L'+Math.min(x,626)+' '+(up?58:92);up=!up}
+    h+='<path class="ray" d="'+d+'" style="animation-delay:-'+r[1]+'s;stroke:'+['#A94F12','#C77D2A','#8A3B0C'][r[0]]+'"/>'});
+    $('#fibtxt').innerHTML='<b>Multimodo:</b> el núcleo es ancho (50 o 62.5 µm) y la luz sigue varios caminos a la vez. Es útil en distancias cortas, como edificios y centros de datos.';
+  }else{h='<path class="ray" d="M14 75 L626 75"/>';
+    $('#fibtxt').innerHTML='<b>Monomodo:</b> el núcleo es muy delgado (cerca de 9 µm) y la luz casi sigue una sola ruta. Llega mucho más lejos y se usa en troncales y cables submarinos.'}
+  rays.innerHTML=h}
+$('#fm').onclick=function(){fiber(true)};$('#fs').onclick=function(){fiber(false)};fiber(true);
+/* SATÉLITE */
+function sat(){var a=+$('#alt').value;$('#altv').textContent=a.toLocaleString('es-MX')+' km';
+  var o=a<2000?'LEO (órbita baja)':a<35000?'MEO (órbita media)':'GEO (geoestacionaria)';
+  var t=2*a/299792*1000;$('#sorb').textContent=o;$('#sone').textContent=t.toFixed(t<10?1:0)+' ms';$('#srt').textContent=(2*t).toFixed(2*t<10?1:0)+' ms'}
+$('#alt').oninput=sat;$$('[data-alt]').forEach(function(b){b.onclick=function(){$('#alt').value=b.dataset.alt;sat()}});sat();
+/* ESPECTRO */
+(function(){var W=860,x0=20,x1=840,lo=3,hi=15.2,L=function(f){return x0+(Math.log10(f)-lo)/(hi-lo)*(x1-x0)};
+  var s='',css=getComputedStyle(document.documentElement);
+  var bands=[['Radio',3e3,3e8,'var(--wave)'],['Microondas',3e8,3e11,'#2A6F97'],['Infrarrojo',3e11,4e14,'var(--copper)'],['Visible',4e14,7.9e14,'#8A8F98']];
+  bands.forEach(function(b){s+='<rect x="'+L(b[1])+'" y="30" width="'+(L(b[2])-L(b[1]))+'" height="26" fill="'+b[3]+'" opacity=".9"/><text x="'+((L(b[1])+L(b[2]))/2)+'" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">'+b[0]+'</text>'});
+  [[3,'1 kHz'],[6,'1 MHz'],[9,'1 GHz'],[12,'1 THz'],[15,'1 PHz']].forEach(function(t){var x=L(Math.pow(10,t[0]));s+='<line x1="'+x+'" x2="'+x+'" y1="58" y2="66" stroke="var(--muted)"/><text x="'+x+'" y="80" text-anchor="middle" font-size="11" fill="var(--muted)" class="mono">'+t[1]+'</text>'});
+  var items=[[0,'Radio AM',5.3e5,1.7e6,'var(--wave)'],[0,'Radio FM',8.8e7,1.08e8,'var(--wave)'],[1,'Wi-Fi y Bluetooth (2,4 y 5 GHz)',2.4e9,5.9e9,'var(--wave)'],[2,'Satélite (4–12 GHz)',4e9,1.2e10,'#2A6F97'],[3,'Microondas terrestres (1–40 GHz)',1e9,4e10,'#2A6F97'],[4,'Fibra (850–1550 nm)',1.93e14,3.53e14,'var(--copper)'],[4,'Control remoto (~940 nm)',3.1e14,3.3e14,'var(--copper)']];
+  items.forEach(function(it){var y=98+it[0]*28,a=L(it[2]),b=Math.max(L(it[3]),a+6);
+    s+='<rect x="'+a+'" y="'+y+'" width="'+(b-a)+'" height="12" rx="3" fill="'+it[4]+'"/>';
+    var right=b>600;s+='<text x="'+(right?a-6:b+6)+'" y="'+(y+10)+'" text-anchor="'+(right?'end':'start')+'" font-size="12" fill="var(--ink)">'+it[1]+'</text>'});
+  $('#spec').innerHTML=s})();
+/* SEÑAL Y RUIDO */
+var cv=$('#cv'),cx=cv.getContext('2d'),seed=7;
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function draw(){var db=+$('#att').value,nz=+$('#nz').value,A=Math.pow(10,-db/20),w=cv.width,h=cv.height;
+  $('#attv').textContent=db+' dB';$('#nzv').textContent=nz+' %';
+  cx.clearRect(0,0,w,h);cx.fillStyle=css('--paper')||'#fff';cx.fillRect(0,0,w,h);
+  cx.strokeStyle=css('--line')||'#ccc';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,h/2);cx.lineTo(w,h/2);cx.stroke();
+  cx.setLineDash([6,6]);cx.strokeStyle=css('--muted')||'#777';cx.beginPath();for(var x=0;x<w;x+=2){var y=h/2-Math.sin(x/w*Math.PI*2*6)*h*.4;x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();cx.setLineDash([]);
+  seed=7;cx.strokeStyle=css('--copper')||'#A94F12';cx.lineWidth=2;cx.beginPath();
+  for(var x=0;x<w;x+=2){var s=Math.sin(x/w*Math.PI*2*6)*A,n=(rnd()-.5)*2*(nz/100);var y=h/2-(s+n)*h*.4;x?cx.lineTo(x,y):cx.moveTo(x,y)}
+  cx.stroke();cx.fillStyle=css('--muted')||'#666';cx.font='14px sans-serif';cx.fillText('Línea punteada: señal enviada · Línea sólida: señal recibida',12,20);
+  var pct=Math.round(A*100),q=nz<10&&pct>20?'La señal se distingue con claridad.':(pct<8||nz>55?'El ruido ya compite con la señal: habría errores.':'La señal se ve debilitada, pero aún se reconoce.');
+  $('#sigtxt').textContent='Llega '+pct+' % de la amplitud original. '+q;
+  if(gain){gain.gain.value=.25*A;ng&&(ng.gain.value=.25*(nz/100))}}
+var ac,osc,gain,ng,nsrc;
+function stopA(){try{osc&&osc.stop();nsrc&&nsrc.stop()}catch(e){}osc=nsrc=gain=ng=null}
+$('#play').onclick=function(){try{stopA();ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();
+  osc=ac.createOscillator();osc.frequency.value=440;gain=ac.createGain();osc.connect(gain);gain.connect(ac.destination);
+  var buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=buf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  nsrc=ac.createBufferSource();nsrc.buffer=buf;nsrc.loop=true;ng=ac.createGain();nsrc.connect(ng);ng.connect(ac.destination);
+  draw();osc.start();nsrc.start();setTimeout(stopA,8000)}catch(e){$('#sigtxt').textContent='Tu navegador no permitió reproducir audio aquí.'}};
+$('#stop').onclick=stopA;
+$('#att').oninput=draw;$('#nz').oninput=draw;
+$$('[data-pre]').forEach(function(b){b.onclick=function(){var p=b.dataset.pre.split(',');$('#att').value=p[0];$('#nz').value=p[1];draw()}});
+draw();
+/* RECOMENDADOR */
+function rec(){var d=+$('#r1').value,c=$('#r2').value,m,r;
+  if(c==='remota'){if(d===2){m='Satélite';r='Es la opción cuando no hay infraestructura y la distancia es grande. Si hay línea de vista entre torres, un enlace de microondas puede salir más barato y con menos retardo.'}else{m='Radio o microondas';r='Un enlace inalámbrico evita tender cable en terreno difícil. Para tramos largos con línea de vista, usa microondas.'}}
+  else if(c==='movil'){if(d===0){m='Ondas de radio (Wi-Fi o Bluetooth)';r='Permite moverse sin cable en una distancia corta.'}else if(d===1){m='Radio de mayor alcance (Wi-Fi exterior o celular)';r='Cubre cientos de metros o más, aunque con más interferencia y menos seguridad.'}else{m='Red celular (ondas de radio)';r='Da movilidad en distancias largas apoyándose en torres enlazadas por fibra o microondas.'}}
+  else if(c==='fabrica'){if(d===0){m='Par trenzado blindado (STP/FTP) o fibra';r='El blindaje reduce el efecto de motores y equipos eléctricos. La fibra lo elimina por completo.'}else if(d===1){m='Fibra óptica multimodo';r='No le afecta la interferencia eléctrica y cubre cientos de metros.'}else{m='Fibra óptica monomodo';r='Cubre kilómetros sin interferencia eléctrica.'}}
+  else{if(d===0){m='Par trenzado UTP (Cat6 o superior)';r='Es barato, fácil de instalar y suficiente hasta 100 m.'}else if(d===1){m='Fibra óptica multimodo (o coaxial si ya está instalado)';r='El par trenzado se pasa de 100 m; la fibra multimodo resuelve tramos de cientos de metros.'}else{m='Fibra óptica monomodo';r='Es la opción para kilómetros de distancia con mucha capacidad.'}}
+  $('#recout').innerHTML='<b>'+m+'</b><br>'+r}
+$('#r1').onchange=rec;$('#r2').onchange=rec;rec();
+/* QUIZ */
+var Q=[['¿Cuál de estos es un medio guiado?',['Microondas terrestres','Fibra óptica','Satélite','Infrarrojo'],1,'La fibra óptica conduce la luz por un camino físico de vidrio.'],
+['¿Por qué se trenzan los hilos de cobre en un par trenzado?',['Para que el cable sea más barato','Para que pese menos','Para reducir la interferencia y la diafonía','Para aumentar la distancia a kilómetros'],2,'Al entrelazarse, el ruido externo afecta a ambos hilos casi por igual y se cancela en gran parte.'],
+['¿Qué fenómeno mantiene la luz dentro del núcleo de una fibra?',['Efecto Doppler','Difracción','Reflexión interna total','Inducción magnética'],2,'El núcleo tiene mayor índice de refracción que el revestimiento, así que la luz rebota sin salir.'],
+['¿Qué órbita produce el mayor retardo de propagación?',['LEO','MEO','GEO','Todas igual'],2,'GEO está a 35 786 km, por lo que la señal tarda unos 240 ms solo en subir y bajar.'],
+['¿Qué medio tiene corto alcance y no atraviesa paredes?',['Ondas de radio','Infrarrojo','Cable coaxial','Satélite'],1,'La luz infrarroja necesita línea de vista y queda dentro del cuarto.']];
+var qi=0,sc=0,box=$('#qz');
+function qshow(){if(qi>=Q.length){box.innerHTML='<h3>Tu resultado: '+sc+' de '+Q.length+'</h3><p style="margin-top:8px">'+(sc===5?'Excelente, dominas el tema.':sc>=3?'Buen avance. Repasa las secciones donde fallaste.':'Vuelve a leer las secciones 04 y 05 e inténtalo otra vez.')+'</p><button class="btn pri" id="qr">Reintentar</button>';$('#qr').onclick=function(){qi=0;sc=0;qshow()};return}
+  var q=Q[qi];box.innerHTML='<div class="meta">Pregunta '+(qi+1)+' de '+Q.length+'</div><h3 style="margin:6px 0 10px">'+q[0]+'</h3>'+q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+'</button>'}).join('')+'<div class="fb" aria-live="polite"></div><button class="btn pri" id="qn" style="display:none">'+(qi===Q.length-1?'Ver resultado':'Siguiente pregunta')+'</button>';
+  $$('.opt',box).forEach(function(b){b.onclick=function(){var i=+b.dataset.i,ok=i===q[2];if(ok)sc++;
+    $$('.opt',box).forEach(function(x,j){x.disabled=true;if(j===q[2])x.classList.add('ok')});if(!ok)b.classList.add('bad');
+    $('.fb',box).textContent=(ok?'Correcto. ':'No es esa. ')+q[3];$('#qn').style.display='inline-block';$('#qn').focus()}});
+  $('#qn').onclick=function(){qi++;qshow()}}
+qshow();
+})();
+</script>
+</body>
+</html>
